@@ -1,24 +1,46 @@
 # ZENITH DEV — Engine Development Lab
 
-DEV is the public, repository-local engineering lane for researching, prototyping, upgrading, and validating reusable engine capabilities.
+DEV is the public, repository-local engineering lane for evaluating technologies and preparing reviewable software-engineering candidates for the owning repository.
 
-## Scope
-- Evaluate public technologies and dependencies for fitness, security, compatibility, and license/rights.
-- Maintain reproducible prototypes, compatibility matrices, benchmarks, and test evidence.
-- Produce versioned candidate patches and integration proposals for review by the owning CORE repository.
-- Keep experiments isolated, bounded, and reproducible.
+## Implemented in this public edition
+
+- A versioned candidate-record contract in contracts/engine-candidate.v1.schema.json.
+- A dependency-free local validator for source identity, license-review metadata, test/security/compatibility status, sensitive-field names, credential-like strings, and evidence field bounds.
+- A read-only GitHub Actions validation workflow that compiles the validator, validates the synthetic example, and runs unit tests.
+- Candidate records remain metadata for review. The validator does not fetch or build a candidate's source, run tests on external code, authenticate an Owner, or authorize integration.
+
+## Quick start
+
+Requirements: Python 3.11 or newer.
+
+Validate the supplied synthetic example:
+
+~~~bash
+python tools/validate_candidate.py examples/candidate.example.json
+~~~
+
+Run the unit tests and compile check:
+
+~~~bash
+python -m unittest discover -s tests -v
+python -m compileall -q tools tests
+~~~
+
+Create a candidate record from the example only after replacing its synthetic source reference with a source you have reviewed. Do not include credentials, private repository details, private source, or confidential data. The validator rejects secret-like fields and credential patterns. It rejects a public accepted_by_owner status because this repository cannot authenticate private Owner approval.
 
 ## Execution and compute boundary
+
 - DEV runs only DEV-owned workflows on DEV's own GitHub Actions runners or explicitly authorized local development environments.
-- DEV is not a shared compute service and does not build, test, repair, or check out other repositories as dispatched jobs.
-- No remote task intake, cross-repository dispatch, shared worker pool, private credentials, paid GPU activation, or production deployment is enabled by this repository.
+- DEV does not build, test, repair, or check out other repositories as dispatched jobs.
+- No remote task intake, cross-repository dispatch, shared worker pool, private credentials, paid GPU activation, or production deployment is enabled.
 - A candidate patch is delivered as reviewable source/evidence; the owning repository independently reviews and tests it.
 
 ## Safety and release
-- Public visibility is not a license. Do not reuse third-party code, models, datasets, or assets until their licenses and rights are verified.
+
+- Public visibility is not a license. Verify third-party code, model, dataset, and asset rights before reuse.
 - Do not put private Zenith architecture, repository inventories, credentials, private source, or confidential data here.
-- No production integration or release is implied by a passing local test.
-- Changes are proposed through pull requests; no automatic merge or production deployment.
+- A passing candidate-metadata validation is not an implementation test, security audit, owner approval, or production release.
 
 ## Status
-Initial public repository bootstrap. Runtime, workflows, contracts, and tests are to be added on a dedicated development branch and validated before claiming operational readiness.
+
+Candidate metadata validation and its repository-local CI are implemented and tested. Broader DEV engineering tools—such as dependency/license research, compatibility testing, benchmark execution, and reproducible prototype/build environments—are not yet implemented in this public repository.
