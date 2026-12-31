@@ -7,6 +7,7 @@ DEV is the public, repository-local engineering lane for evaluating technologies
 - A versioned candidate-record contract in contracts/engine-candidate.v1.schema.json.
 - A dependency-free local validator for source identity, license-review metadata, test/security/compatibility status, sensitive-field names, credential-like strings, and evidence field bounds.
 - A read-only GitHub Actions validation workflow that compiles the validator, validates the synthetic example, and runs unit tests.
+- On `main` only, CI emits a small sanitized `execution_evidence` JSON artifact with commit/run provenance and a seven-day retention period for explicit KIT archive-only intake. No source code, secrets, private data, or remote execution is included.
 - Candidate records remain metadata for review. The validator does not fetch or build a candidate's source, run tests on external code, authenticate an Owner, or authorize integration.
 
 ## Quick start
@@ -43,4 +44,4 @@ Create a candidate record from the example only after replacing its synthetic so
 
 ## Status
 
-Candidate metadata validation and its repository-local CI are implemented and tested. Broader DEV engineering tools—such as dependency/license research, compatibility testing, benchmark execution, and reproducible prototype/build environments—are not yet implemented in this public repository.
+Candidate metadata validation and its repository-local CI are implemented and tested. Main-branch validation evidence is emitted as a short-lived Actions artifact; KIT retrieval remains a separate manual, archive-only operation. Broader DEV engineering tools—such as dependency/license research, compatibility testing, benchmark execution, and reproducible prototype/build environments—are not yet implemented in this public repository.
