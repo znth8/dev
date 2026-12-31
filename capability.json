@@ -1,0 +1,75 @@
+{
+  "schema_version": "1.0",
+  "repository": "znth8/dev",
+  "visibility": "public",
+  "mandate": "Research, prototype, validate, and prepare reviewable software-engineering candidates and reusable development methods.",
+  "service_modes": [
+    "native",
+    "universal"
+  ],
+  "universal_scope": "Public technology evaluation, candidate metadata validation, and evidence-backed engineering recommendations. This repository does not build or test external consumer source.",
+  "execution_scope": "repository_local",
+  "external_intake_enabled": false,
+  "capabilities": [
+    {
+      "id": "engineering.candidate.validate",
+      "description": "Validate a versioned engine-candidate record against strict source, license, test, security, compatibility, and status rules.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "public_candidate_json"
+      ],
+      "outputs": [
+        "candidate_valid_or_validation_errors"
+      ],
+      "execution": [
+        "local_cli",
+        "github_actions"
+      ],
+      "evidence": [
+        "tools/validate_candidate.py",
+        "contracts/engine-candidate.v1.schema.json",
+        "tests/test_validate_candidate.py"
+      ]
+    },
+    {
+      "id": "engineering.candidate.readiness.track",
+      "description": "Record whether a candidate has passed tests, security review, compatibility checks, and license review before Owner acceptance.",
+      "status": "implemented",
+      "service_modes": [
+        "native",
+        "universal"
+      ],
+      "inputs": [
+        "candidate_evidence_metadata"
+      ],
+      "outputs": [
+        "candidate_readiness_record"
+      ],
+      "execution": [
+        "local_cli"
+      ],
+      "evidence": [
+        "tools/validate_candidate.py",
+        "examples/candidate.example.json"
+      ]
+    }
+  ],
+  "security": {
+    "private_source_access": false,
+    "credentials_required": false,
+    "remote_dispatch": false,
+    "cross_repository_checkout": false,
+    "shared_compute": false,
+    "paid_compute": false,
+    "external_ai": false
+  },
+  "limitations": [
+    "Candidate validation does not implement, build, or test another repository's source.",
+    "Owner acceptance is not inferred from a passing schema validator.",
+    "No external task intake or cross-repository execution is enabled."
+  ]
+}
