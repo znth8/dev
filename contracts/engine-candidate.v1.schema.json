@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/znth8/dev/contracts/engine-candidate.v1.schema.json",
+  "title": "Zenith Engine Candidate v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version","candidate_id","target","source","license_review","validation","status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "candidate_id": {"type":"string","pattern":"^[a-z0-9][a-z0-9._-]{2,63}$"},
+    "target": {"type":"string","minLength":1,"maxLength":100},
+    "source": {
+      "type":"object","additionalProperties":false,
+      "required":["kind","reference"],
+      "properties":{"kind":{"enum":["upstream_release","git_commit","paper","benchmark","internal_prototype"]},"reference":{"type":"string","minLength":1,"maxLength":2048},"commit":{"type":"string","pattern":"^[0-9a-f]{7,64}$"}}
+    },
+    "license_review": {"type":"object","additionalProperties":false,"required":["status","evidence"],"properties":{"status":{"enum":["not_started","review_required","approved","rejected"]},"evidence":{"type":"array","items":{"type":"string","maxLength":2048},"maxItems":20}}},
+    "validation": {"type":"object","additionalProperties":false,"required":["tests","security_review","compatibility"],"properties":{"tests":{"enum":["not_run","failed","passed"]},"security_review":{"enum":["not_run","failed","passed"]},"compatibility":{"enum":["unknown","incompatible","compatible"]}}},
+    "status": {"enum":["research","prototype","candidate","rejected","accepted_by_owner"]},
+    "notes": {"type":"string","maxLength":4000}
+  }
+}
