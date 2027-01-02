@@ -1,0 +1,53 @@
+name: OPEN DEV Candidate Metadata Operational Acceptance
+
+on:
+  push:
+    branches:
+      - open-auto-continue/dev-candidate-e2e-20270102
+    paths:
+      - ".github/workflows/open-dev-candidate-acceptance.yml"
+      - "scripts/open-dev-candidate-acceptance.py"
+      - "tools/**"
+      - "contracts/**"
+      - "examples/**"
+      - "tests/**"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: open-dev-candidate-acceptance
+  cancel-in-progress: false
+
+jobs:
+  candidate-metadata:
+    name: DEV candidate metadata validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout DEV source
+        uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile DEV validation tools
+        run: python -m compileall -q tools tests
+
+      - name: Run DEV regression tests
+        run: python -m unittest discover -s tests -v
+
+      - name: Execute positive and negative candidate metadata acceptance
+        run: python scripts/open-dev-candidate-acceptance.py
+
+      - name: Upload sanitized candidate validation evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: open-dev-candidate-metadata-acceptance
+          path: dist/open-dev-candidate-acceptance/**
+          if-no-files-found: error
+          retention-days: 7
